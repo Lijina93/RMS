@@ -53,18 +53,18 @@ REACT_APP_UPLOADS_URL=http://localhost:5000/uploads
 | Method | Path | Description |
 |--------|------|-------------|
 | GET | `/api/health` | Health check |
-| POST | `/api/admin_register.php` | Register admin |
-| POST | `/api/login.php` | Admin login (returns JWT) |
-| GET | `/api/food_menu.php` | List menu |
-| POST | `/api/food_menu.php` | Add menu item (auth + image) |
-| POST | `/api/create_order.php` | Place order |
-| GET | `/api/get_orders.php` | List orders |
-| POST | `/api/feedback.php` | Submit feedback |
-| POST | `/api/complaint.php` | Submit complaint |
-| GET | `/api/get_feedback.php` | List feedback |
-| GET | `/api/get_complaints.php` | List complaints |
-| GET | `/api/get_payments.php` | List payments |
-| POST | `/api/create_payment.php` | Record payment |
+| POST | `/api/admin_register` | Register admin |
+| POST | `/api/login` | Admin login (returns JWT) |
+| GET | `/api/food_menu` | List menu |
+| POST | `/api/food_menu` | Add menu item (auth + image) |
+| POST | `/api/create_order` | Place order |
+| GET | `/api/get_orders` | List orders |
+| POST | `/api/feedback` | Submit feedback |
+| POST | `/api/complaint` | Submit complaint |
+| GET | `/api/get_feedback` | List feedback |
+| GET | `/api/get_complaints` | List complaints |
+| GET | `/api/get_payments` | List payments |
+| POST | `/api/create_payment` | Record payment |
 | GET | `/api/employees` | List employees (auth) |
 
 Legacy `.php` paths match the existing React app so you can migrate from `rms_php` without renaming every call.
