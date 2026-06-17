@@ -1,0 +1,380 @@
+{
+  "info": {
+    "name": "RMS API",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "version": "1.0.0"
+  },
+  "item": [
+    {
+      "name": "Auth",
+      "item": [
+        {
+          "name": "Admin Register",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"username\": \"admin\",\n  \"email\": \"admin@example.com\",\n  \"password\": \"secret\"\n}"
+            },
+            "url": { "raw": "{{baseUrl}}/admin_register", "host": ["{{baseUrl}}"], "path": ["admin_register"] }
+          }
+        },
+        {
+          "name": "Login",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"username\": \"admin\",\n  \"password\": \"secret\"\n}"
+            },
+            "url": { "raw": "{{baseUrl}}/login", "host": ["{{baseUrl}}"], "path": ["login"] }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Complaints",
+      "item": [
+        {
+          "name": "Submit Complaint (public)",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"customer_name\": \"Jane Doe\",\n  \"email\": \"jane@example.com\",\n  \"phone\": \"1234567890\",\n  \"subject\": \"Issue\",\n  \"message\": \"I have a complaint.\"\n}"
+            },
+            "url": { "raw": "{{baseUrl}}/complaint", "host": ["{{baseUrl}}"], "path": ["complaint"] }
+          }
+        },
+        {
+          "name": "List Complaints",
+          "request": {
+            "method": "GET",
+            "url": { "raw": "{{baseUrl}}/get_complaints", "host": ["{{baseUrl}}"], "path": ["get_complaints"] }
+          }
+        },
+        {
+          "name": "Create Complaint (auth)",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" },
+              { "key": "Authorization", "value": "Bearer {{bearerToken}}" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"customer_name\": \"Jane Doe\",\n  \"email\": \"jane@example.com\",\n  \"phone\": \"1234567890\",\n  \"subject\": \"Issue\",\n  \"message\": \"I have a complaint.\"\n}"
+            },
+            "url": { "raw": "{{baseUrl}}/complaints", "host": ["{{baseUrl}}"], "path": ["complaints"] }
+          }
+        },
+        {
+          "name": "Update Complaint",
+          "request": {
+            "method": "PUT",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" },
+              { "key": "Authorization", "value": "Bearer {{bearerToken}}" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"status\": \"Resolved\"\n}"
+            },
+            "url": { "raw": "{{baseUrl}}/complaints/:id", "host": ["{{baseUrl}}"], "path": ["complaints", ":id"] }
+          }
+        },
+        {
+          "name": "Update Complaint Status",
+          "request": {
+            "method": "PATCH",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" },
+              { "key": "Authorization", "value": "Bearer {{bearerToken}}" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"status\": \"Closed\"\n}"
+            },
+            "url": { "raw": "{{baseUrl}}/complaints/:id/status", "host": ["{{baseUrl}}"], "path": ["complaints", ":id", "status"] }
+          }
+        },
+        {
+          "name": "Delete Complaint",
+          "request": {
+            "method": "DELETE",
+            "header": [{ "key": "Authorization", "value": "Bearer {{bearerToken}}" }],
+            "url": { "raw": "{{baseUrl}}/complaints/:id", "host": ["{{baseUrl}}"], "path": ["complaints", ":id"] }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Feedback",
+      "item": [
+        {
+          "name": "Submit Feedback (public)",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"customer_name\": \"John\",\n  \"email\": \"john@example.com\",\n  \"phone\": \"1234567890\",\n  \"rating\": 5,\n  \"comments\": \"Great service!\"\n}"
+            },
+            "url": { "raw": "{{baseUrl}}/create_feedback", "host": ["{{baseUrl}}"], "path": ["create_feedback"] }
+          }
+        },
+        {
+          "name": "List Feedback",
+          "request": {
+            "method": "GET",
+            "url": { "raw": "{{baseUrl}}/get_feedback", "host": ["{{baseUrl}}"], "path": ["get_feedback"] }
+          }
+        },
+        {
+          "name": "Create Feedback (auth)",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" },
+              { "key": "Authorization", "value": "Bearer {{bearerToken}}" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"customer_name\": \"John\",\n  \"email\": \"john@example.com\",\n  \"phone\": \"1234567890\",\n  \"rating\": 5,\n  \"comments\": \"Great service!\"\n}"
+            },
+            "url": { "raw": "{{baseUrl}}/feedback", "host": ["{{baseUrl}}"], "path": ["feedback"] }
+          }
+        },
+        {
+          "name": "Update Feedback",
+          "request": {
+            "method": "PUT",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" },
+              { "key": "Authorization", "value": "Bearer {{bearerToken}}" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"rating\": 4,\n  \"comments\": \"Updated comment\"\n}"
+            },
+            "url": { "raw": "{{baseUrl}}/feedback/:id", "host": ["{{baseUrl}}"], "path": ["feedback", ":id"] }
+          }
+        },
+        {
+          "name": "Delete Feedback",
+          "request": {
+            "method": "DELETE",
+            "header": [{ "key": "Authorization", "value": "Bearer {{bearerToken}}" }],
+            "url": { "raw": "{{baseUrl}}/feedback/:id", "host": ["{{baseUrl}}"], "path": ["feedback", ":id"] }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Food Menu",
+      "item": [
+        {
+          "name": "List Food Items",
+          "request": {
+            "method": "GET",
+            "url": { "raw": "{{baseUrl}}/food_menu", "host": ["{{baseUrl}}"], "path": ["food_menu"] }
+          }
+        },
+        {
+          "name": "Add Food Item",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Authorization", "value": "Bearer {{bearerToken}}" }],
+            "body": {
+              "mode": "formdata",
+              "formdata": [
+                { "key": "food_name", "value": "Burger", "type": "text" },
+                { "key": "category", "value": "Fast Food", "type": "text" },
+                { "key": "price", "value": "8.99", "type": "text" },
+                { "key": "description", "value": "Classic burger", "type": "text" },
+                { "key": "image", "type": "file", "src": "" }
+              ]
+            },
+            "url": { "raw": "{{baseUrl}}/food_menu", "host": ["{{baseUrl}}"], "path": ["food_menu"] }
+          }
+        },
+        {
+          "name": "Update Food Item",
+          "request": {
+            "method": "PUT",
+            "header": [{ "key": "Authorization", "value": "Bearer {{bearerToken}}" }],
+            "body": {
+              "mode": "formdata",
+              "formdata": [
+                { "key": "price", "value": "9.99", "type": "text" },
+                { "key": "description", "value": "Updated description", "type": "text" },
+                { "key": "image", "type": "file", "src": "" }
+              ]
+            },
+            "url": { "raw": "{{baseUrl}}/food_menu/:id", "host": ["{{baseUrl}}"], "path": ["food_menu", ":id"] }
+          }
+        },
+        {
+          "name": "Delete Food Item",
+          "request": {
+            "method": "DELETE",
+            "header": [{ "key": "Authorization", "value": "Bearer {{bearerToken}}" }],
+            "url": { "raw": "{{baseUrl}}/food_menu/:id", "host": ["{{baseUrl}}"], "path": ["food_menu", ":id"] }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Orders",
+      "item": [
+        {
+          "name": "Create Order",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"customer_name\": \"Alice\",\n  \"food_item\": \"Pasta\",\n  \"quantity\": 2,\n  \"order_type\": \"Delivery\",\n  \"address\": \"123 Main St\",\n  \"payment_method\": \"Cash\",\n  \"order_date\": \"2026-06-08\"\n}"
+            },
+            "url": { "raw": "{{baseUrl}}/create_order", "host": ["{{baseUrl}}"], "path": ["create_order"] }
+          }
+        },
+        {
+          "name": "List Orders",
+          "request": {
+            "method": "GET",
+            "url": { "raw": "{{baseUrl}}/get_orders", "host": ["{{baseUrl}}"], "path": ["get_orders"] }
+          }
+        },
+        {
+          "name": "Update Order",
+          "request": {
+            "method": "PUT",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" },
+              { "key": "Authorization", "value": "Bearer {{bearerToken}}" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"quantity\": 3,\n  \"order_date\": \"2026-06-09\"\n}"
+            },
+            "url": { "raw": "{{baseUrl}}/orders/:id", "host": ["{{baseUrl}}"], "path": ["orders", ":id"] }
+          }
+        },
+        {
+          "name": "Delete Order",
+          "request": {
+            "method": "DELETE",
+            "header": [{ "key": "Authorization", "value": "Bearer {{bearerToken}}" }],
+            "url": { "raw": "{{baseUrl}}/orders/:id", "host": ["{{baseUrl}}"], "path": ["orders", ":id"] }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Payments",
+      "item": [
+        {
+          "name": "List Payments",
+          "request": {
+            "method": "GET",
+            "url": { "raw": "{{baseUrl}}/get_payments", "host": ["{{baseUrl}}"], "path": ["get_payments"] }
+          }
+        },
+        {
+          "name": "Create Payment",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"customer_name\": \"Alice\",\n  \"order_id\": \"<orderId>\",\n  \"amount\": 49.99,\n  \"payment_method\": \"Cash\",\n  \"payment_date\": \"2026-06-08\"\n}"
+            },
+            "url": { "raw": "{{baseUrl}}/create_payment", "host": ["{{baseUrl}}"], "path": ["create_payment"] }
+          }
+        },
+        {
+          "name": "Update Payment",
+          "request": {
+            "method": "PUT",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" },
+              { "key": "Authorization", "value": "Bearer {{bearerToken}}" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"amount\": 55.00,\n  \"payment_date\": \"2026-06-09\"\n}"
+            },
+            "url": { "raw": "{{baseUrl}}/payments/:id", "host": ["{{baseUrl}}"], "path": ["payments", ":id"] }
+          }
+        },
+        {
+          "name": "Delete Payment",
+          "request": {
+            "method": "DELETE",
+            "header": [{ "key": "Authorization", "value": "Bearer {{bearerToken}}" }],
+            "url": { "raw": "{{baseUrl}}/payments/:id", "host": ["{{baseUrl}}"], "path": ["payments", ":id"] }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Employees",
+      "item": [
+        {
+          "name": "List Employees",
+          "request": {
+            "method": "GET",
+            "header": [{ "key": "Authorization", "value": "Bearer {{bearerToken}}" }],
+            "url": { "raw": "{{baseUrl}}/employees", "host": ["{{baseUrl}}"], "path": ["employees"] }
+          }
+        },
+        {
+          "name": "Create Employee",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" },
+              { "key": "Authorization", "value": "Bearer {{bearerToken}}" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"employee_name\": \"Mark\",\n  \"position\": \"Chef\",\n  \"salary\": 3000,\n  \"phone\": \"1234567890\",\n  \"joining_date\": \"2026-06-08\"\n}"
+            },
+            "url": { "raw": "{{baseUrl}}/employees", "host": ["{{baseUrl}}"], "path": ["employees"] }
+          }
+        },
+        {
+          "name": "Update Employee",
+          "request": {
+            "method": "PUT",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" },
+              { "key": "Authorization", "value": "Bearer {{bearerToken}}" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"salary\": 3200\n}"
+            },
+            "url": { "raw": "{{baseUrl}}/employees/:id", "host": ["{{baseUrl}}"], "path": ["employees", ":id"] }
+          }
+        },
+        {
+          "name": "Delete Employee",
+          "request": {
+            "method": "DELETE",
+            "header": [{ "key": "Authorization", "value": "Bearer {{bearerToken}}" }],
+            "url": { "raw": "{{baseUrl}}/employees/:id", "host": ["{{baseUrl}}"], "path": ["employees", ":id"] }
+          }
+        }
+      ]
+    }
+  ],
+  "variable": [
+    { "key": "baseUrl", "value": "http://localhost:5000/api" },
+    { "key": "bearerToken", "value": "" }
+  ]
+}
